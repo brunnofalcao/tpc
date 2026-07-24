@@ -40,7 +40,7 @@ img{display:block;max-width:100%}
 .wrap{max-width:1180px;margin:0 auto;padding:0 30px}
 :focus-visible{outline:2px solid var(--gold-deep);outline-offset:3px}
 
-body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.5;mix-blend-mode:multiply;
+body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.5;mix-blend-mode:multiply;overflow:hidden;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.026'/%3E%3C/svg%3E")}
 main,.topbar,.wrap{position:relative;z-index:2}
 
@@ -58,7 +58,10 @@ main,.topbar,.wrap{position:relative;z-index:2}
 .badge-soon .dot{width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(198,161,90,.18);animation:breathe 3.4s ease-in-out infinite}
 
 /* HERO */
-.hero{display:grid;grid-template-columns:1.06fr .94fr;gap:60px;align-items:center;padding:34px 0 88px;min-height:calc(100vh - 120px)}
+.first-screen{min-height:100svh;display:flex;flex-direction:column}
+.first-screen>main{flex:1;display:flex;flex-direction:column;justify-content:center;margin:0}
+main{margin:0}
+.hero{display:grid;grid-template-columns:1.06fr .94fr;gap:60px;align-items:center;padding:16px 0 56px;width:100%}
 .eyebrow{font-size:11px;font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-deep);margin-bottom:24px;display:flex;align-items:center;gap:12px}
 .eyebrow::before{content:'';width:30px;height:1px;background:var(--gold)}
 .hero h1{font-family:var(--serif);font-weight:600;font-size:clamp(44px,7.5vw,92px);line-height:.96;letter-spacing:-.018em;color:var(--choc);margin-bottom:24px}
@@ -204,7 +207,7 @@ footer .legal{font-size:11px;color:var(--ink-3);line-height:1.7}
 <body>
 <div class="goldline" aria-hidden="true"></div>
 
-<div class="wrap">
+<div class="wrap first-screen">
   <div class="topbar reveal in">
     <svg class="brand" viewBox="0 0 997.6 106.6"><use href="#tpc-word"/></svg>
     <span class="badge-soon"><span class="dot"></span>Em breve · 2026</span>
